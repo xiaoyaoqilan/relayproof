@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RelayProof - 整体检测 Demo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html"><span>Relay</span>Proof</a>
+    <nav>
+      <a href="./index.html">项目介绍</a>
+      <a href="./customers.html">客户价值</a>
+      <a class="active" href="./audit-demo.html">检测Demo</a>
+      <a href="./pricing.html">收费方式</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero compact">
+      <p class="eyebrow">Live Audit Demo</p>
+      <h1>整站 API / SKU 检测演示</h1>
+      <p class="lead">这个页面模拟 RelayProof 的实际检测流程：站长提交站点与 API 清单后，系统依次执行连通性、代理层、Prompt 安全、SKU 稳定性和报告生成，最后输出认证状态。</p>
+    </section>
+
+    <section class="demo-shell">
+      <div class="demo-left">
+        <div class="demo-panel">
+          <div class="demo-panel-head">
+            <div>
+              <span>站点配置</span>
+              <h2 id="demoSiteTitle">Example API Gateway</h2>
+            </div>
+            <button id="runFullAudit" class="primary">开始整体检测</button>
+          </div>
+
+          <div class="demo-form">
+            <label>站点名称<input id="demoSiteName" value="Example API Gateway"></label>
+            <label>API Base URL<input id="demoBaseUrl" value="https://api.example.com/v1"></label>
+            <label>检测类型<select id="demoAuditType"><option>标准认证</option><option>深度认证</option><option>持续监控</option></select></label>
+            <label>报告输出<select id="demoOutput"><option>公开认证页 + 内部报告</option><option>仅内部报告</option></select></label>
+          </div>
+        </div>
+
+        <div class="demo-panel">
+          <div class="demo-panel-head">
+            <div>
+              <span>API / SKU 清单</span>
+              <h2>待检测对象</h2>
+            </div>
+            <button id="addDemoApi">添加一项</button>
+          </div>
+          <div class="demo-api-list" id="demoApiList"></div>
+        </div>
+      </div>
+
+      <div class="demo-right">
+        <div class="demo-panel scan-card">
+          <div class="scan-circle">
+            <strong id="demoPercent">0%</strong>
+            <span id="demoStage">等待开始</span>
+          </div>
+          <div class="demo-progress"><i id="demoProgress"></i></div>
+          <div class="demo-log" id="demoLog">
+            <p>Ready. 点击开始整体检测。</p>
+          </div>
+        </div>
+
+        <div class="demo-panel result-card">
+          <div class="result-status">
+            <span>认证状态</span>
+            <b id="demoStatus">Pending</b>
+          </div>
+          <div class="result-score"><strong id="demoScore">--</strong><small>/100</small></div>
+          <div class="result-metrics">
+            <p><span>基础可用性</span><b id="mAvailability">--</b></p>
+            <p><span>SKU 稳定性</span><b id="mSku">--</b></p>
+            <p><span>代理透明度</span><b id="mProxy">--</b></p>
+            <p><span>Prompt 安全</span><b id="mPrompt">--</b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-report-section">
+      <div class="section-title">
+        <p class="eyebrow">Generated Output</p>
+        <h2>生成的报告摘要</h2>
+      </div>
+      <div class="report-output">
+        <pre id="demoReport"># RelayProof Audit Report
+
+Status: Pending
+Run the full audit demo to generate report.</pre>
+      </div>
+    </section>
+
+    <section class="audit-roadmap">
+      <div class="section-title">
+        <p class="eyebrow">Audit Platform Roadmap</p>
+        <h2>整体检测平台结构</h2>
+        <p>依照脑图逻辑，RelayProof 不只是跑一个脚本，而是把免费测试、监控、数据沉淀、分析报告、社区榜单和评级体系串起来。</p>
+      </div>
+
+      <div class="roadmap-board">
+        <div class="roadmap-col">
+          <h3>免费测试</h3>
+          <p>自由 API、IP、Base URL、模型 SKU 基础检测。</p>
+          <span>后端检测</span>
+          <span>网页前端</span>
+          <span>可疑行为标记</span>
+        </div>
+        <div class="roadmap-col">
+          <h3>24h 监控</h3>
+          <p>站长主动接入后，进入持续状态盘。</p>
+          <span>自动接入页面</span>
+          <span>审计协议</span>
+          <span>引入用户不一致报告</span>
+        </div>
+        <div class="roadmap-col">
+          <h3>多维数据库</h3>
+          <p>沉淀站点、SKU、路由、报告与异常样本。</p>
+          <span>避免维度作弊</span>
+          <span>维度设计</span>
+          <span>质量特征决策门槛</span>
+        </div>
+        <div class="roadmap-col">
+          <h3>分析系统</h3>
+          <p>把原始检测变成站长和客户能读懂的结果。</p>
+          <span>动态审计报告</span>
+          <span>对比模式</span>
+          <span>异常时间轴</span>
+          <span>动态网页</span>
+        </div>
+        <div class="roadmap-col">
+          <h3>社区与评级</h3>
+          <p>让认证结果变成行业流量入口和长期生意。</p>
+          <span>社区讨论群</span>
+          <span>可信榜单</span>
+          <span>AI 技术交流社区</span>
+          <span>RAG / Prompt / Agent 评级</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./audit-demo.js"></script>
+</body>
+</html>
